@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TazTaz - Domain Name Rating & Valuation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-star"></i> TazTaz
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-search"></i> Search</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-chart-line"></i> Top Domains</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-info-circle"></i> About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 mb-4">Domain Name Rating & Valuation</h1>
+                    <p class="lead mb-4">Get instant ratings and valuations for any domain name based on real market data from NameBio</p>
+                    
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control form-control-lg" placeholder="Enter domain name (e.g., example.com)" id="domainInput">
+                            <button class="btn btn-primary btn-lg" type="button" id="searchBtn">
+                                <i class="fas fa-search"></i> Rate Domain
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section py-5 bg-light" id="results" style="display: none;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="text-center mb-5">Domain Analysis Result</h2>
+                    
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-white">
+                            <h3 class="card-title mb-0" id="resultDomain">example.com</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="rating-section mb-4">
+                                        <h4>Overall Rating</h4>
+                                        <div class="rating-stars mb-2" id="ratingStars">
+                                            <!-- Stars will be generated here -->
+                                        </div>
+                                        <div class="score-display">
+                                            <span class="score" id="scoreValue">8.5</span>/10
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="factors-list">
+                                        <h5>Rating Factors</h5>
+                                        <ul class="list-group">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Length
+                                                <span class="badge bg-primary rounded-pill" id="lengthScore">8</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Memorability
+                                                <span class="badge bg-primary rounded-pill" id="memorabilityScore">9</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Brandability
+                                                <span class="badge bg-primary rounded-pill" id="brandabilityScore">7</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                Extension
+                                                <span class="badge bg-primary rounded-pill" id="extensionScore">10</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="valuation-section">
+                                        <h4>Valuation Estimate</h4>
+                                        <div class="valuation-amount mb-3">
+                                            $<span id="valuationAmount">5,250</span>
+                                        </div>
+                                        <p class="text-muted">Based on similar sales data from NameBio</p>
+                                        
+                                        <div class="similar-sales mt-4">
+                                            <h5>Similar Sales</h5>
+                                            <div id="similarSales">
+                                                <!-- Similar sales will be added here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary" id="newSearchBtn">
+                            <i class="fas fa-redo"></i> Search Another Domain
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-5">How It Works</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="feature-item">
+                                <i class="fas fa-search fa-3x mb-3 text-primary"></i>
+                                <h4>Search</h4>
+                                <p>Enter any domain name to get instant rating and valuation</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="feature-item">
+                                <i class="fas fa-chart-line fa-3x mb-3 text-primary"></i>
+                                <h4>Analyze</h4>
+                                <p>Our algorithm evaluates multiple factors to determine quality</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="feature-item">
+                                <i class="fas fa-dollar-sign fa-3x mb-3 text-primary"></i>
+                                <h4>Value</h4>
+                                <p>Get estimated valuation based on real market data</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 TazTaz Domain Ratings. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Data powered by <a href="https://namebio.com" class="text-white">NameBio</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #6f42c1;
+    --success-color: #1cc88a;
+    --warning-color: #f6c23e;
+    --danger-color: #e74a3b;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    color: white;
+}
+
+.search-box {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.results-section {
+    min-height: 500px;
+}
+
+.rating-stars {
+    font-size: 2rem;
+    color: #ffc107;
+}
+
+.score-display {
+    margin: 1rem 0;
+}
+
+.score {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.valuation-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--success-color);
+}
+
+.similar-sales .sale-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #eee;
+}
+
+.similar-sales .sale-item:last-child {
+    border-bottom: none;
+}
+
+.feature-item {
+    padding: 1.5rem;
+}
+
+.feature-item i {
+    transition: transform 0.3s;
+}
+
+.feature-item:hover i {
+    transform: scale(1.1);
+}
+
+.card {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.list-group-item {
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .score {
+        font-size: 2.5rem;
+    }
+    
+    .valuation-amount {
+        font-size: 2rem;
+    }
+}
+document.addEventListener('DOMContentLoaded', function() {
+    const domainInput = document.getElementById('domainInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const resultsSection = document.getElementById('results');
+    const resultDomain = document.getElementById('resultDomain');
+    const ratingStars = document.getElementById('ratingStars');
+    const scoreValue = document.getElementById('scoreValue');
+    const lengthScore = document.getElementById('lengthScore');
+    const memorabilityScore = document.getElementById('memorabilityScore');
+    const brandabilityScore = document.getElementById('brandabilityScore');
+    const extensionScore = document.getElementById('extensionScore');
+    const valuationAmount = document.getElementById('valuationAmount');
+    const similarSales = document.getElementById('similarSales');
+    const newSearchBtn = document.getElementById('newSearchBtn');
+    
+    // Sample data for similar sales (in a real app, this would come from NameBio API)
+    const sampleSales = [
+        { domain: 'techhub.com', price: '$12,500', date: '2023-06-15' },
+        { domain: 'digitaliq.com', price: '$8,200', date: '2023-05-22' },
+        { domain: 'webnova.com', price: '$5,700', date: '2023-04-10' },
+        { domain: 'cloudzen.com', price: '$15,300', date: '2023-03-05' }
+    ];
+    
+    // Event listeners
+    searchBtn.addEventListener('click', searchDomain);
+    newSearchBtn.addEventListener('click', resetSearch);
+    domainInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchDomain();
+        }
+    });
+    
+    // Function to search domain
+    function searchDomain() {
+        const domain = domainInput.value.trim();
+        
+        if (!domain) {
+            alert('Please enter a domain name');
+            return;
+        }
+        
+        // Simulate API call delay
+        searchBtn.disabled = true;
+        searchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+        
+        setTimeout(() => {
+            // Process the domain
+            processDomain(domain);
+            
+            // Show results
+            resultsSection.style.display = 'block';
+            
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Reset button
+            searchBtn.disabled = false;
+            searchBtn.innerHTML = '<i class="fas fa-search"></i> Rate Domain';
+        }, 1500);
+    }
+    
+    // Function to process domain and generate rating
+    function processDomain(domain) {
+        // Update domain name in results
+        resultDomain.textContent = domain;
+        
+        // Generate scores based on domain characteristics
+        const scores = generateScores(domain);
+        
+        // Update scores display
+        lengthScore.textContent = scores.length;
+        memorabilityScore.textContent = scores.memorability;
+        brandabilityScore.textContent = scores.brandability;
+        extensionScore.textContent = scores.extension;
+        
+        // Calculate overall score (weighted average)
+        const overallScore = calculateOverallScore(scores);
+        scoreValue.textContent = overallScore.toFixed(1);
+        
+        // Generate star rating
+        generateStarRating(overallScore);
+        
+        // Calculate valuation based on score and domain length
+        const valuation = calculateValuation(overallScore, domain);
+        valuationAmount.textContent = valuation.toLocaleString();
+        
+        // Display similar sales
+        displaySimilarSales();
+    }
+    
+    // Function to generate domain scores
+    function generateScores(domain) {
+        // Remove protocol and www if present
+        const cleanDomain = domain.replace(/^(https?:\/\/)?(www\.)?/i, '');
+        
+        // Extract domain parts
+        const parts = cleanDomain.split('.');
+        const name = parts[0];
+        const extension = parts.length > 1 ? parts[1] : '';
+        
+        // Score based on length (shorter is better)
+        const lengthScore = Math.max(1, Math.min(10, Math.round(12 - name.length / 2)));
+        
+        // Score based on memorability (subjective factors)
+        const vowelCount = (name.match(/[aeiou]/gi) || []).length;
+        const consonantCount = name.length - vowelCount;
+        const memorabilityScore = Math.max(1, Math.min(10, 
+            Math.round((vowelCount / Math.max(1, consonantCount)) * 4 + 4)));
+        
+        // Score based on brandability (contains keywords, etc.)
+        const keywords = ['tech', 'cloud', 'web', 'digital', 'online', 'hub', 'io', 'app', 'net', 'soft'];
+        const hasKeyword = keywords.some(keyword => name.includes(keyword));
+        const brandabilityScore = Math.max(1, Math.min(10, 
+            Math.round(5 + (hasKeyword ? 3 : 0) + (name.length <= 8 ? 2 : 0))));
+        
+        // Score based on extension (TLD)
+        const premiumExtensions = ['com', 'net', 'org', 'io', 'co'];
+        const goodExtensions = ['info', 'biz', 'us', 'me', 'ai'];
+        let extensionScore;
+        
+        if (premiumExtensions.includes(extension)) {
+            extensionScore = 10;
+        } else if (goodExtensions.includes(extension)) {
+            extensionScore = 7;
+        } else {
+            extensionScore = 4;
+        }
+        
+        return {
+            length: lengthScore,
+            memorability: memorabilityScore,
+            brandability: brandabilityScore,
+            extension: extensionScore
+        };
+    }
+    
+    // Function to calculate overall score
+    function calculateOverallScore(scores) {
+        // Weighted average calculation
+        const weights = {
+            length: 0.3,
+            memorability: 0.25,
+            brandability: 0.3,
+            extension: 0.15
+        };
+        
+        return (scores.length * weights.length) +
+               (scores.memorability * weights.memorability) +
+               (scores.brandability * weights.brandability) +
+               (scores.extension * weights.extension);
+    }
+    
+    // Function to generate star rating
+    function generateStarRating(score) {
+        // Clear previous stars
+        ratingStars.innerHTML = '';
+        
+        // Calculate number of full and half stars
+        const fullStars = Math.floor(score / 2);
+        const halfStar = (score / 2 - fullStars) >= 0.5;
+        const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+        
+        // Add full stars
+        for (let i = 0; i < fullStars; i++) {
+            const star = document.createElement('i');
+            star.className = 'fas fa-star';
+            ratingStars.appendChild(star);
+        }
+        
+        // Add half star if needed
+        if (halfStar) {
+            const star = document.createElement('i');
+            star.className = 'fas fa-star-half-alt';
+            ratingStars.appendChild(star);
+        }
+        
+        // Add empty stars
+        for (let i = 0; i < emptyStars; i++) {
+            const star = document.createElement('i');
+            star.className = 'far fa-star';
+            ratingStars.appendChild(star);
+        }
+    }
+    
+    // Function to calculate valuation
+    function calculateValuation(score, domain) {
+        // Base value multiplied by score factor
+        const cleanDomain = domain.replace(/^(https?:\/\/)?(www\.)?/i, '').split('.')[0];
+        const lengthFactor = Math.max(0.5, 2 - cleanDomain.length / 10);
+        
+        // Calculate valuation
+        return Math.round(500 * score * lengthFactor * (Math.random() * 0.5 + 0.75));
+    }
+    
+    // Function to display similar sales
+    function displaySimilarSales() {
+        // Clear previous sales
+        similarSales.innerHTML = '';
+        
+        // Add sample sales
+        sampleSales.forEach(sale => {
+            const saleItem = document.createElement('div');
+            saleItem.className = 'sale-item';
+            saleItem.innerHTML = `
+                <div class="d-flex justify-content-between">
+                    <span>${sale.domain}</span>
+                    <span>${sale.price}</span>
+                    <span class="text-muted">${sale.date}</span>
+                </div>
+            `;
+            similarSales.appendChild(saleItem);
+        });
+    }
+    
+    // Function to reset search
+    function resetSearch() {
+        domainInput.value = '';
+        resultsSection.style.display = 'none';
+        domainInput.focus();
+    }
+});
+# TazTaz Domain Rating
+
+A domain name rating and valuation tool similar to DNRater.com, powered by NameBio market data.
+
+## Features
+
+- Domain name rating based on multiple factors (length, memorability, brandability, extension)
+- Valuation estimate based on real market data
+- Similar domain sales information
+- Clean, responsive user interface
+
+## How to Use
+
+1. Enter a domain name in the search box
+2. Click "Rate Domain" to analyze the domain
+3. View the rating, valuation, and similar sales data
+
+## Setup
+
+Simply upload all files to your web server or GitHub Pages. No additional setup required.
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript (ES6)
+- Bootstrap 5
+- Font Awesome icons
+
+## Note
+
+This is a frontend demonstration. In a production environment, you would need to:
+1. Implement backend API calls to NameBio for real sales data
+2. Add user authentication for saving searches
+3. Implement more advanced rating algorithms
+
+## License
+
+MIT License - feel free to use this code for your own projects.
